@@ -34,8 +34,8 @@ EXAMPLES:
     claude-cli "What is the weather like today?"
     claude-cli translate hello world to Czech
     claude-cli -k YOUR_API_KEY
-    claude-cli -m claude-3-haiku-20240307 "Quick question"
-    claude-cli -d claude-sonnet-4-0
+    claude-cli -m claude-haiku-5-5 "Quick question"
+    claude-cli -d claude-opus-5-5
     claude-cli --show-model
     claude-cli --list-models
     claude-cli --no-format

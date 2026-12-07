@@ -24,6 +24,8 @@ Jednoduchá CLI aplikace pro komunikaci s Anthropic Claude API.
 2. Nastavte API klíč: `claude-cli -k VÁŠ_API_KLÍČ`
 3. (Volitelně) Nastavte výchozí model: `claude-cli -d NÁZEV_MODELU`
 
+Bez nastaveného modelu se použije `claude-sonnet-5-5`. Délka odpovědi je omezena na 4096 tokenů.
+
 ## Požadavky
 
 - `curl` - pro HTTP požadavky
@@ -69,13 +71,13 @@ claude-cli "Napiš krátkou báseň"
 
 # Uvozovky nejsou nutné - všechna slova se spojí do jednoho dotazu
 claude-cli přelož ahoj světe do angličtiny
-claude-cli -m claude-sonnet-4-0 vysvětli jednoduše rekurzi
+claude-cli -m claude-opus-5-5 vysvětli jednoduše rekurzi
 
 # Pokud dotaz začíná pomlčkou, použij --
 claude-cli -- -5 stupňů Celsia na Fahrenheit
 
 # Použití konkrétního modelu pro jeden dotaz
-claude-cli -m claude-3-haiku-20240307 "Rychlá otázka"
+claude-cli -m claude-haiku-5-5 "Rychlá otázka"
 
 # Zobrazit aktuální výchozí model
 claude-cli --show-model
@@ -84,7 +86,7 @@ claude-cli --show-model
 claude-cli --list-models
 
 # Nastavení výchozího modelu (uloží se do konfigurace)
-claude-cli -d claude-sonnet-4-0
+claude-cli -d claude-opus-5-5
 
 # Zapnutí kontextového okna permanentně
 claude-cli --context-toggle
@@ -166,6 +168,7 @@ Claude CLI podporuje pokračování konverzace pomocí kontextového okna:
 
 - **Defaultně vypnuto**: Bez aktivace každý dotaz je nezávislý
 - **Historie se ukládá**: Při zapnutí se konverzace ukládá do `~/.claude-cli-history`
+- **Jen úspěšné výměny**: Dotaz i odpověď se uloží až po úspěšné odpovědi, takže neúspěšné požadavky v historii nezůstanou
 - **Persistentní nastavení**: Jednou zapnuto, zůstává aktivní pro všechny příkazy
 - **Efektivní správa tokenů**: Uchovává pouze posledních 20 zpráv pro optimalizaci
 - **Bezpečnost**: Historie je uložena s právy 600 (pouze vlastník může číst)

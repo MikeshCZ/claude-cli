@@ -24,6 +24,8 @@ A simple CLI application for communicating with the Anthropic Claude API.
 2. Set the API key: `claude-cli -k YOUR_API_KEY`
 3. (Optional) Set default model: `claude-cli -d MODEL_NAME`
 
+Without a configured model, `claude-sonnet-5-5` is used. Responses are limited to 4096 tokens.
+
 ## Requirements
 
 - `curl` - for HTTP requests
@@ -69,13 +71,13 @@ claude-cli "Write a short poem"
 
 # Quotes are optional - all words are joined into one query
 claude-cli translate hello world to Czech
-claude-cli -m claude-sonnet-4-0 explain recursion in simple terms
+claude-cli -m claude-opus-5-5 explain recursion in simple terms
 
 # Use -- when the query starts with a dash
 claude-cli -- -5 degrees Celsius in Fahrenheit
 
 # Using a specific model for one query
-claude-cli -m claude-3-haiku-20240307 "Quick question"
+claude-cli -m claude-haiku-5-5 "Quick question"
 
 # Show current default model
 claude-cli --show-model
@@ -84,7 +86,7 @@ claude-cli --show-model
 claude-cli --list-models
 
 # Set default model (saved to configuration)
-claude-cli -d claude-sonnet-4-0
+claude-cli -d claude-opus-5-5
 
 # Enable context window permanently
 claude-cli --context-toggle
@@ -166,6 +168,7 @@ Claude CLI supports continuing conversations using a context window:
 
 - **Default off**: Without activation, each query is independent
 - **History is saved**: When enabled, conversation is saved to `~/.claude-cli-history`
+- **Only successful exchanges**: A question and its answer are saved only after a successful response, so failed requests don't end up in history
 - **Persistent setting**: Once enabled, remains active for all commands
 - **Efficient token management**: Keeps only the last 20 messages for optimization
 - **Security**: History is saved with 600 permissions (only owner can read)
