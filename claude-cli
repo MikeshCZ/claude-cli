@@ -410,9 +410,6 @@ send_request() {
         # Load existing history and add new user message
         messages=$(load_history)
         messages=$(echo "$messages" | jq --arg query "$query" '. += [{"role": "user", "content": $query}]')
-        
-        # Save user message to history
-        save_to_history "user" "$query"
     else
         # Single message without context
         messages=$(jq -c -n --arg query "$query" '[{"role": "user", "content": $query}]')
@@ -423,7 +420,7 @@ send_request() {
         --argjson messages "$messages" \
         '{
             "model": $model,
-            "max_tokens": 1024,
+            "max_tokens": 4096,
             "messages": $messages
         }')
     
@@ -438,10 +435,20 @@ send_request() {
         exit 1
     fi
     
-    local content=$(echo "$response" | jq -r '.content[0].text')
-    
-    # Save assistant response to history if using context
+    # Newer models may return non-text blocks (e.g. "thinking") before the answer,
+    # so collect all text blocks instead of assuming content[0] is text.
+    local content=$(echo "$response" | jq -r '[.content[]? | select(.type == "text") | .text] | join("")')
+
+    if [[ -z "$content" ]]; then
+        local stop_reason=$(echo "$response" | jq -r '.stop_reason // "unknown"')
+        echo "Error: No text in API response (stop_reason: $stop_reason)." >&2
+        exit 1
+    fi
+
+    # Save the exchange to history only after a successful response,
+    # so failed requests don't leave orphaned or empty turns behind
     if [[ "$use_context" == "true" ]]; then
+        save_to_history "user" "$query"
         save_to_history "assistant" "$content"
     fi
     
