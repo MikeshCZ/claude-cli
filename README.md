@@ -45,6 +45,7 @@ sudo apt-get install jq curl glow
 ## Features
 
 - ✅ Simple queries to Claude API
+- ✅ Quotes around the query are optional
 - ✅ API key configuration
 - ✅ Model selection for individual queries
 - ✅ Default model setting
@@ -65,6 +66,13 @@ sudo apt-get install jq curl glow
 claude-cli "What is the distance between Earth and Moon converted to the number of Škoda Fábias?"
 claude-cli "What is artificial intelligence?"
 claude-cli "Write a short poem"
+
+# Quotes are optional - all words are joined into one query
+claude-cli translate hello world to Czech
+claude-cli -m claude-sonnet-4-0 explain recursion in simple terms
+
+# Use -- when the query starts with a dash
+claude-cli -- -5 degrees Celsius in Fahrenheit
 
 # Using a specific model for one query
 claude-cli -m claude-3-haiku-20240307 "Quick question"
@@ -103,6 +111,16 @@ echo "Hello world" | claude-cli "Translate to Czech"
 
 # Combination of pipe input with query
 ls -la | claude-cli "Explain these files and directories to me"
+```
+
+### Queries without quotes
+
+You can type the query without quotes. Your shell still handles some characters before `claude-cli` receives them, so keep the quotes when the query contains `?`, `*`, `'`, `!`, `;`, `&`, `|`, `<`, `>`, `(` or `)`.
+
+In zsh, `?` and `*` are glob patterns, so `claude-cli what is this?` fails with `no matches found`. To fix it, add this alias to `~/.zshrc`:
+
+```zsh
+alias claude-cli='noglob claude-cli'
 ```
 
 ## Pipe Input (Stdin)

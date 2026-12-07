@@ -45,6 +45,7 @@ sudo apt-get install jq curl glow
 ## Funkce
 
 - ✅ Jednoduché dotazy na Claude API
+- ✅ Uvozovky kolem dotazu nejsou nutné
 - ✅ Konfigurace API klíče
 - ✅ Výběr modelu pro jednotlivé dotazy
 - ✅ Nastavení výchozího modelu
@@ -65,6 +66,13 @@ sudo apt-get install jq curl glow
 claude-cli "Jaká je vzdálenost mezi Zemí a Měsícem přepočtena na počet Škoda Fábií?"
 claude-cli "Co je to umělá inteligence?"
 claude-cli "Napiš krátkou báseň"
+
+# Uvozovky nejsou nutné - všechna slova se spojí do jednoho dotazu
+claude-cli přelož ahoj světe do angličtiny
+claude-cli -m claude-sonnet-4-0 vysvětli jednoduše rekurzi
+
+# Pokud dotaz začíná pomlčkou, použij --
+claude-cli -- -5 stupňů Celsia na Fahrenheit
 
 # Použití konkrétního modelu pro jeden dotaz
 claude-cli -m claude-3-haiku-20240307 "Rychlá otázka"
@@ -103,6 +111,16 @@ echo "Hello world" | claude-cli "Přelož do češtiny"
 
 # Kombinace pipe vstupu s dotazem
 ls -la | claude-cli "Vysvětli mi tyto soubory a adresáře"
+```
+
+### Dotazy bez uvozovek
+
+Dotaz můžeš psát bez uvozovek. Některé znaky ale zpracuje shell dřív, než se dostanou ke `claude-cli`, takže uvozovky ponech, pokud dotaz obsahuje `?`, `*`, `'`, `!`, `;`, `&`, `|`, `<`, `>`, `(` nebo `)`.
+
+V zsh jsou `?` a `*` zástupné znaky, takže `claude-cli co je to?` skončí chybou `no matches found`. Řešením je přidat do `~/.zshrc` alias:
+
+```zsh
+alias claude-cli='noglob claude-cli'
 ```
 
 ## Pipe vstup (Stdin)
